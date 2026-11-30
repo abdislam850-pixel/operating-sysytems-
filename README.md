@@ -154,4 +154,4 @@ It also showed how assembly and C can work together and how a Makefile can make 
 
 ## Acknowledgement
 
-I used ChatGPT to assist with understanding assembly instructions, developing and debugging the programs, creating the Makefile and preparing the documentation. I compiled and tested the programs on the UWE CSCT Cloud server.
+I used Google and ChatGPT as additional learning resources throughout this worksheet to help with understanding assembly, code examples and troubleshooting. I compiled and tested the programs on the UWE CSCT Cloud server.
