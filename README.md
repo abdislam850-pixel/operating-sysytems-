@@ -1,7 +1,5 @@
 Operating Systems - Worksheet 1
-
-Introduction
-
+## Introduction
 In this worksheet, I worked with x86 assembly using NASM and GCC on the UWE CSCT Cloud server. The main purpose of this worksheet was to get more familiar with assembly programming, registers, loops, conditions and arrays.
 
 Assembly programming provides more direct control over the processor and memory compared to higher-level languages such as C. Operations such as arithmetic, comparisons and accessing memory are performed using individual processor instructions.
@@ -9,8 +7,7 @@ Assembly programming provides more direct control over the processor and memory 
 Throughout this worksheet, the programs gradually increase in complexity, starting with basic addition before moving on to user input, conditional jumps and array manipulation.
 
 I also used a Makefile towards the end of the worksheet to make compiling the programs easier.
-
-Task 1.1 - Adding two integers
+## Task 1.1 - Adding two integers
 
 For the first task, I created a program that adds two numbers stored in memory and displays the result.
 
@@ -26,12 +23,12 @@ EAX is a 32-bit general-purpose register that can be used to store temporary val
 The square brackets around the variable names indicate that the instruction accesses the value stored at that memory location rather than its address.
 
 This task demonstrates the difference between registers and memory. Registers are located inside the processor and are used during operations, while memory can hold values that the program needs to access later.
-
-Testing
-
+### Testing
 I tested the program with the numbers 15 and 6. The output was 21, which was the expected result.
 
-Task 1.2 - Adding two numbers from user input
+![task1_1.png](screenshots/task1_1.png)
+
+## Task 1.2 - Adding two numbers from user input
 
 This task was similar to the previous one, but instead of having two fixed numbers, the program asks the user to enter them.
 
@@ -44,12 +41,12 @@ The read_int function returns the entered integer through EAX. Storing the first
 Once both values have been stored, the program can load the first value and add the second value to it.
 
 The input and output functions provided by the assembly library make it possible to interact with the user without having to implement the complete input and output system manually.
-
-Testing
-
+### Testing
 I tested the program by entering 20 and 30. The program returned 50, showing that the addition worked correctly.
 
-Task 2.1 - Welcome message
+![task1_2.png](screenshots/task1_2.png)
+
+## Task 2.1 - Welcome message
 
 For this task, the program asks the user to enter their name and how many times they want the welcome message to be displayed.
 
@@ -69,16 +66,18 @@ The validation takes place before the loop begins. This prevents the program fro
 To repeat the welcome message, I used a loop that decreases the counter after each message until it reaches zero.
 
 The counter is important because it determines how many repetitions are left. Without a suitable stopping condition, the program could continue displaying the message indefinitely.
-
-Testing
-
+### Testing
 I entered the name Nada and the number 51 to test a valid input.
 
 I also entered 50 to check if the program correctly rejects an invalid number.
 
 These tests demonstrate both a valid input and an invalid boundary value. Testing both situations is important because a program should handle incorrect input as well as perform its intended operation.
 
-Task 2.2 - Adding the elements of an array
+![task2_1_valid.png](screenshots/task2_1_valid.png)
+
+![task2_1_invalid.png](screenshots/task2_1_invalid.png)
+
+## Task 2.2 - Adding the elements of an array
 
 In this task, I worked with an array containing 100 integers. The program fills the array with numbers from 1 to 100 and then calculates their total.
 
@@ -100,9 +99,7 @@ The INC instruction increases the value of a register by one. In the filling loo
 After filling the array, another loop goes through all the elements and adds them together.
 
 Using two separate loops makes the purpose of each operation clearer. The first loop prepares the data, while the second loop processes it.
-
-Testing
-
+### Testing
 The program returned 5050, which is the correct sum of the numbers from 1 to 100.
 
 The expected result can also be calculated mathematically:
@@ -113,7 +110,9 @@ Sum = 5050
 
 This provides an independent way to check the result produced by the assembly program.
 
-Task 2.3 - Adding numbers within a range
+![task2_2.png](screenshots/task2_2.png)
+
+## Task 2.3 - Adding numbers within a range
 
 For the final assembly program, I extended the previous task so that the user can choose which range of numbers they want to add.
 
@@ -140,16 +139,18 @@ Input validation is particularly important when accessing arrays in assembly. As
 Checking the starting and ending values therefore helps prevent invalid memory access. Checking the order of the two values also prevents the program from processing an incorrectly defined range.
 
 This task combines several concepts from the previous exercises, including user input, conditional jumps, memory addressing and loops.
-
-Testing
-
+### Testing
 I tested the program with a starting number of 5 and an ending number of 10. The result was 45, which was correct.
 
 5 + 6 + 7 + 8 + 9 + 10 = 45
 
 I also tested an invalid range by entering 20 as the starting number and 10 as the ending number. The program displayed an error message instead of calculating the sum.
 
-Task 3 - Makefile
+![task2_3_valid.png](screenshots/task2_3_valid.png)
+
+![task2_3_invalid.png](screenshots/task2_3_invalid.png)
+
+## Task 3 - Makefile
 
 For this task, I used a Makefile to simplify the process of compiling the programs. Before this, I had to run the NASM and GCC commands manually for each program.
 
@@ -170,9 +171,7 @@ This means that unchanged programs do not need to be compiled again unnecessaril
 I also added a clean target to remove the compiled files without removing the original source code.
 
 The clean target is useful when troubleshooting compilation problems because it allows the project to be rebuilt from its original source files rather than relying on previously generated object files.
-
-Testing
-
+### Testing
 I used the following commands to remove the existing compiled files and rebuild all five programs.
 
 make clean
@@ -182,8 +181,9 @@ All five programs compiled successfully. I then ran the array program again to c
 
 Running make again without changing the source files also confirmed that no unnecessary rebuilding was required.
 
-Limitations and possible improvements
+![task3_makefile.png](screenshots/task3_makefile.png)
 
+## Limitations and possible improvements
 The programs perform the required operations, but additional improvements could be made in the future.
 
 For example, the addition programs could include checks for arithmetic overflow when working with very large integers. The array programs could also be extended to support different array sizes instead of always using 100 elements.
@@ -191,9 +191,7 @@ For example, the addition programs could include checks for arithmetic overflow 
 Further testing could include additional boundary values, negative numbers and unexpected user input.
 
 These improvements would make the programs more flexible and improve their ability to handle different situations.
-
-Conclusion
-
+## Conclusion
 This worksheet covered the basics of assembly programming, including registers, memory, conditional jumps, loops and arrays.
 
 The exercises demonstrate how operations that are normally written using a small number of statements in a higher-level language can be implemented through individual assembly instructions.
@@ -201,28 +199,5 @@ The exercises demonstrate how operations that are normally written using a small
 The worksheet also showed how assembly and C can work together and how a Makefile can make the compilation process easier.
 
 These concepts provide a foundation for the next worksheet, where assembly and C are used together to develop a small operating system.
-
-Acknowledgement
-
+## Acknowledgement
 I used lecture materials, Google and YouTube as additional learning resources throughout this worksheet. I also used ChatGPT for code generation, coding assistance, explanations and troubleshooting. The programs were compiled and tested on the UWE CSCT Cloud server.
-## Screenshot Evidence
-
-### Task 1.1 - Adding integers
-![Task 1.1](screenshots/task1_1.png)
-
-### Task 1.2 - User input
-![Task 1.2](screenshots/task1_2.png)
-
-### Task 2.1 - Welcome message
-![Valid input](screenshots/task2_1_valid.png)
-![Invalid input](screenshots/task2_1_invalid.png)
-
-### Task 2.2 - Array sum
-![Array sum](screenshots/task2_2.png)
-
-### Task 2.3 - Range calculation
-![Valid range](screenshots/task2_3_valid.png)
-![Invalid range](screenshots/task2_3_invalid.png)
-
-### Task 3 - Makefile
-![Makefile](screenshots/task3_makefile.png)
