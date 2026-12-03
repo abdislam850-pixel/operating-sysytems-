@@ -205,3 +205,24 @@ These concepts provide a foundation for the next worksheet, where assembly and C
 Acknowledgement
 
 I used lecture materials, Google and YouTube as additional learning resources throughout this worksheet. I also used ChatGPT for code generation, coding assistance, explanations and troubleshooting. The programs were compiled and tested on the UWE CSCT Cloud server.
+## Screenshot Evidence
+
+### Task 1.1 - Adding integers
+![Task 1.1](screenshots/task1_1.png)
+
+### Task 1.2 - User input
+![Task 1.2](screenshots/task1_2.png)
+
+### Task 2.1 - Welcome message
+![Valid input](screenshots/task2_1_valid.png)
+![Invalid input](screenshots/task2_1_invalid.png)
+
+### Task 2.2 - Array sum
+![Array sum](screenshots/task2_2.png)
+
+### Task 2.3 - Range calculation
+![Valid range](screenshots/task2_3_valid.png)
+![Invalid range](screenshots/task2_3_invalid.png)
+
+### Task 3 - Makefile
+![Makefile](screenshots/task3_makefile.png)
